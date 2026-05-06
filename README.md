@@ -72,6 +72,9 @@ curl http://localhost:3100/ready
 
 You should see ready.
 
+<img width="925" height="69" alt="Image" src="https://github.com/user-attachments/assets/5ba1bb60-288a-44f7-a702-90cdea90d726" />
+
+
 # Task 3: Add Promtail to Collect Container Logs
 
 Promtail is the log collection agent. It reads Docker container log files from the host and pushes them to Loki.
@@ -129,6 +132,9 @@ docker compose restart grafana
    
 Either way, you should now have two datasources in Grafana: Prometheus and Loki.
 
+<img width="1896" height="360" alt="Image" src="https://github.com/user-attachments/assets/a1333632-d874-4cbd-9cdb-896a70c0f73e" />
+
+
 # Task 5: Query Logs with LogQL
 
 LogQL is Loki's query language -- similar to PromQL but for logs.
@@ -176,6 +182,16 @@ rate({job="docker"}[5m])
 topk(5, sum by (container_name) (rate({job="docker"}[5m])))
 
 Exercise: Write a LogQL query that finds all error logs from the notes-app container in the last 1 hour. Then write another query that counts how many error lines per minute.
+
+<img width="944" height="903" alt="Image" src="https://github.com/user-attachments/assets/bd29739e-bcfa-4ae2-9bff-f903333e3a1c" />
+<img width="962" height="447" alt="Image" src="https://github.com/user-attachments/assets/4ca5aeda-ce2c-472f-b276-3e57c04549b9" />
+<img width="958" height="417" alt="Image" src="https://github.com/user-attachments/assets/831a6530-51ad-4c08-a3ed-20fe09e2820e" />
+<img width="935" height="479" alt="Image" src="https://github.com/user-attachments/assets/14037aa4-6dce-4aa7-a706-9d1b60794d75" />
+<img width="933" height="492" alt="Image" src="https://github.com/user-attachments/assets/13a45b07-33a5-4bf3-b2c9-bed768f65da2" />
+<img width="957" height="475" alt="Image" src="https://github.com/user-attachments/assets/6f6e2ede-45d4-44b2-9fec-6457037a4601" />
+<img width="946" height="500" alt="Image" src="https://github.com/user-attachments/assets/58915d5a-9830-4c8c-bb4f-a9e66347589e" />
+<img width="931" height="511" alt="Image" src="https://github.com/user-attachments/assets/e8d7f97c-c11e-4e0a-96bf-5cec49b2e69b" />
+<img width="960" height="700" alt="Image" src="https://github.com/user-attachments/assets/9f0c181d-a82e-4c03-8a67-896621763ab0" />
 
 
 
